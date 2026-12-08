@@ -38,7 +38,7 @@
       "binding": "DB",
       "database_name": "inkvault-db",
       // TODO(deploy): replace with the real id — `npx wrangler d1 create inkvault-db`
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "c54919be-baae-47ed-9071-9579f83d8dac",
       "migrations_dir": "migrations"
     },
     {
@@ -46,7 +46,7 @@
       "binding": "DRIVE_DB",
       "database_name": "inkvault-drive",
       // TODO(deploy): replace with the real id — `npx wrangler d1 create inkvault-drive`
-      "database_id": "00000000-0000-0000-0000-000000000002",
+      "database_id": "0e3e101b-dc47-4ffb-8714-f0bcaefb6c66",
       "migrations_dir": "drive-migrations"
     }
   ],
