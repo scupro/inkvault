@@ -189,10 +189,16 @@ test("quick add: natural dates and times in Chinese and English", () => {
   assert.deepEqual(q("plain task"), ["plain task", null, null]);
 });
 
-test("wrangler declares the every-minute reminder cron used by worker/reminders.ts", () => {
+test("wrangler declares exactly one cron trigger: daily or every minute (Free plan allows 5 per account)", () => {
   const wrangler = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  const src = readFileSync(new URL("../worker/reminders.ts", import.meta.url), "utf8");
-  const m = /export const CRON_REMINDERS = "([^"]+)"/.exec(src);
-  assert.ok(m, "CRON_REMINDERS constant");
-  assert.ok(wrangler.includes(`"${m![1]}"`), "cron drifted from wrangler.jsonc");
+  const src = readFileSync(new URL("../worker/backup-config.ts", import.meta.url), "utf8");
+  const m = /export const CRON_DAILY = "([^"]+)"/.exec(src);
+  assert.ok(m, "CRON_DAILY constant");
+  const every = /export const CRON_EVERY_MINUTE = "([^"]+)"/.exec(src);
+  assert.ok(every, "CRON_EVERY_MINUTE constant");
+  const crons = /"crons"\s*:\s*\[([^\]]*)\]/.exec(wrangler);
+  assert.ok(crons, "triggers.crons");
+  const list = [...crons![1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+  assert.equal(list.length, 1);
+  assert.ok([m![1], every![1]].includes(list[0]), `unexpected cron ${list[0]}`);
 });
